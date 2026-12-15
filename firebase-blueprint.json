@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile, birth parameters, language preference, and unlocked intelligence tiers for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "hinglish"],
+          "description": "Preferred UI and AI output language."
+        },
+        "unlockedTiers": {
+          "type": "array",
+          "description": "Bounded list of unlocked intelligence tiers (max 4 items)."
+        },
+        "birthName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Full name used for numerology and chart calculations."
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "description": "Birth date in YYYY-MM-DD format."
+        },
+        "birthTime": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Optional birth time in HH:MM format."
+        },
+        "birthPlace": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Optional birth city or place."
+        },
+        "concern": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional current life reflection concern."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["uid", "displayName", "language", "unlockedTiers", "createdAt", "updatedAt"]
+    },
+    "SavedReport": {
+      "title": "SavedReport",
+      "description": "Saved AI pattern intelligence report under a user's private history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["free", "level1", "level2", "level3"],
+          "description": "Intelligence tier of the report."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "hinglish"],
+          "description": "Language of the generated report."
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Full name analyzed."
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date of birth analyzed."
+        },
+        "birthTime": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Birth time if supplied."
+        },
+        "birthPlace": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Birth place if supplied."
+        },
+        "concern": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Concern focus of the reading."
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 220,
+          "description": "Primary archetype headline."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4500,
+          "description": "Executive AI pattern synthesis."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 8 core strengths."
+        },
+        "imbalanceAreas": {
+          "type": "array",
+          "description": "Up to 8 imbalance tendencies."
+        },
+        "practicalActions": {
+          "type": "array",
+          "description": "Up to 8 grounded remedies and balance habits."
+        },
+        "selfReflection": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Guided self-reflection insight."
+        },
+        "driverNumber": {
+          "type": "integer",
+          "description": "Lo Shu Driver number (1-9)."
+        },
+        "conductorNumber": {
+          "type": "integer",
+          "description": "Lo Shu Conductor number (1-9)."
+        },
+        "personalYear": {
+          "type": "integer",
+          "description": "Active personal year cycle (1-9)."
+        },
+        "dominantTrine": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Primary Bhrigu Nandi Nadi directional trine."
+        },
+        "lalKitabFocusHouse": {
+          "type": "integer",
+          "description": "Primary Lal Kitab focus house (1-12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of report save."
+        }
+      },
+      "required": [
+        "ownerId",
+        "tier",
+        "language",
+        "subjectName",
+        "birthDate",
+        "headline",
+        "summary",
+        "strengths",
+        "imbalanceAreas",
+        "practicalActions",
+        "selfReflection",
+        "driverNumber",
+        "conductorNumber",
+        "personalYear",
+        "dominantTrine",
+        "lalKitabFocusHouse",
+        "createdAt"
+      ]
+    },
+    "MentorMessage": {
+      "title": "MentorMessage",
+      "description": "Saved conversation message with the AI Spiritual Mentor.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Sender role."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 5000,
+          "description": "Message text."
+        },
+        "focusTopic": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Selected reflection theme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the message."
+        }
+      },
+      "required": ["ownerId", "role", "content", "focusTopic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, active chart parameters, and unlocked intelligence tiers."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SavedReport" },
+      "description": "Saved AI pattern intelligence reports belonging to the user."
+    },
+    "/users/{userId}/mentorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/MentorMessage" },
+      "description": "Private AI Spiritual Mentor conversation history for the user."
+    }
+  }
+}
